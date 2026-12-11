@@ -150,6 +150,7 @@ footer{text-align:center;color:#3B4A63;font-size:17px;padding:26px 14px}
 <script>
 (function(){
 var EMAIL="jeff@27baseball.com";
+var MAIL_API="https://redstitch-2027-mail.fly.dev/submit";
 var P122=122,P147=147,P110=110;
 var U=[
 [1,"Navy / White Pinstripe","Button-up jersey | Navy / white pinstripe pants",P122,"Button-Up Uniform + Stock Pants"],
@@ -292,36 +293,22 @@ document.getElementById("emailbtn").addEventListener("click",function(){
   ok.style.display="none";fail.style.display="none";
   if(!validate())return;
   if(sending)return;
-  sending=true;btn.disabled=true;btn.textContent="Sending... please wait (can take up to a minute)";
+  sending=true;btn.disabled=true;btn.textContent="Sending...";
   var f=function(id){return document.getElementById(id).value.trim();};
   var ch=chosen();
-  var lines=ch.map(function(i){return i.line+": "+money(i.price);}).join("\n");
-  var payload={
-    _subject:"2027 Redstitch Uniform Picks - "+f("team")+" ("+f("coach")+")",
-    _replyto:f("contact"),
-    _template:"table",
-    _captcha:"false",
-    "Coach Name":f("coach"),
-    "Team / Age Group":f("team"),
-    "Coach Email":f("contact"),
-    "Selected Items (Shorthand)":shorthand(ch),
-    "Itemized Breakdown":lines,
-    "Per-Player Total":money(total(ch)),
-    "Notes":f("notes")||"(none)",
-    "Picks With Pictures (tap to open)":"https://27-git-repo.github.io/redstitch-2027-pricing/picks.html?i="+encodeURIComponent(ch.map(function(i){return i.key;}).join(","))+"&n="+encodeURIComponent(f("coach"))+"&t="+encodeURIComponent(f("team"))+"&e="+encodeURIComponent(f("contact"))+(f("notes")?"&m="+encodeURIComponent(f("notes")):"")
-  };
+  var picksUrl="https://27-git-repo.github.io/redstitch-2027-pricing/picks.html?i="+encodeURIComponent(ch.map(function(i){return i.key;}).join(","))+"&n="+encodeURIComponent(f("coach"))+"&t="+encodeURIComponent(f("team"))+"&e="+encodeURIComponent(f("contact"))+(f("notes")?"&m="+encodeURIComponent(f("notes")):"");
+  var payload={coachName:f("coach"),team:f("team"),coachEmail:f("contact"),notes:f("notes"),selectedIds:ch.map(function(i){return i.key;}),picksUrl:picksUrl};
   function showFail(msg){document.getElementById("sendfailmsg").textContent=msg;fail.style.display="block";}
   var ctl=("AbortController" in window)?new AbortController():null;
-  var timer=setTimeout(function(){if(ctl)ctl.abort();},60000);
-  fetch("https://formsubmit.co/ajax/"+EMAIL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload),signal:ctl?ctl.signal:undefined})
-    .then(function(r){return r.json().catch(function(){return {};}).then(function(d){return {ok:r.ok,d:d||{}};});})
+  var timer=setTimeout(function(){if(ctl)ctl.abort();},20000);
+  fetch(MAIL_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:ctl?ctl.signal:undefined})
+    .then(function(r){return r.json().catch(function(){return {};}).then(function(d){return {status:r.status,d:d||{}};});})
     .then(function(res){
-      var d=res.d,succ=(d.success===true||String(d.success)==="true"),msg=String(d.message||"");
-      if(res.ok&&succ&&!/activat/i.test(msg)){ok.style.display="block";ok.scrollIntoView({behavior:"smooth",block:"center"});}
-      else if(/activat/i.test(msg)){showFail("Your picks could not be delivered automatically yet. Please use the button below to email them to Jeff instead.");}
-      else{showFail("Sorry, your picks could not be sent right now ("+(msg||"connection problem")+"). Please try again, or use the button below to email them to Jeff.");}
+      if(res.status===200&&res.d.ok===true){ok.style.display="block";ok.scrollIntoView({behavior:"smooth",block:"center"});}
+      else if(res.status===400||res.status===429){var er=document.getElementById("formerr");er.textContent=(res.d.error||"Please check your info and try again.");er.style.display="block";}
+      else{showFail("Sorry, your picks could not be sent right now. Please try again, or use the button below to email them to Jeff.");}
     })
-    .catch(function(){showFail("Sorry, we could not confirm your picks went through (the email service is slow right now). Please use the button below to email them to Jeff so nothing is missed.");})
+    .catch(function(){showFail("Sorry, your picks could not be sent (connection problem). Please try again, or use the button below to email them to Jeff.");})
     .then(function(){clearTimeout(timer);sending=false;btn.disabled=false;btn.textContent="Submit Picks to Jeff";});
 });
 document.getElementById("clearbtn").addEventListener("click",function(){sel={};["coach","team","contact"].forEach(function(id){clearBad(document.getElementById(id));});document.getElementById("formerr").style.display="none";document.getElementById("sendok").style.display="none";document.getElementById("sendfail").style.display="none";save();render();document.getElementById("copied").style.display="none";});
