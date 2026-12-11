@@ -292,7 +292,7 @@ document.getElementById("emailbtn").addEventListener("click",function(){
   ok.style.display="none";fail.style.display="none";
   if(!validate())return;
   if(sending)return;
-  sending=true;btn.disabled=true;btn.textContent="Sending...";
+  sending=true;btn.disabled=true;btn.textContent="Sending... please wait (can take up to a minute)";
   var f=function(id){return document.getElementById(id).value.trim();};
   var ch=chosen();
   var lines=ch.map(function(i){return i.line+": "+money(i.price);}).join("\n");
