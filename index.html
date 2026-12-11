@@ -287,6 +287,12 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")document.get
 document.getElementById("jump").addEventListener("click",function(){document.getElementById("summary").scrollIntoView({behavior:"smooth"});});
 ["coach","team","contact","notes"].forEach(function(id){var el=document.getElementById(id);el.addEventListener("input",function(){clearBad(el);render();});});
 var sending=false;
+var PAGE_VERSION="202612111514";
+function checkVersion(){fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){if(d&&d.v&&d.v!==PAGE_VERSION&&!sending)location.reload();}).catch(function(){});}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)checkVersion();});
+window.addEventListener("pageshow",function(e){if(e.persisted)checkVersion();});
+checkVersion();
+
 document.getElementById("emailbtn").addEventListener("click",function(){
   render();
   var ok=document.getElementById("sendok"),fail=document.getElementById("sendfail"),btn=this;
