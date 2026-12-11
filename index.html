@@ -312,7 +312,7 @@ document.getElementById("emailbtn").addEventListener("click",function(){
   };
   function showFail(msg){document.getElementById("sendfailmsg").textContent=msg;fail.style.display="block";}
   var ctl=("AbortController" in window)?new AbortController():null;
-  var timer=setTimeout(function(){if(ctl)ctl.abort();},10000);
+  var timer=setTimeout(function(){if(ctl)ctl.abort();},60000);
   fetch("https://formsubmit.co/ajax/"+EMAIL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload),signal:ctl?ctl.signal:undefined})
     .then(function(r){return r.json().catch(function(){return {};}).then(function(d){return {ok:r.ok,d:d||{}};});})
     .then(function(res){
@@ -321,7 +321,7 @@ document.getElementById("emailbtn").addEventListener("click",function(){
       else if(/activat/i.test(msg)){showFail("Your picks could not be delivered automatically yet. Please use the button below to email them to Jeff instead.");}
       else{showFail("Sorry, your picks could not be sent right now ("+(msg||"connection problem")+"). Please try again, or use the button below to email them to Jeff.");}
     })
-    .catch(function(){showFail("Sorry, your picks could not be sent. Please check your connection and try again, or use the button below to email them to Jeff.");})
+    .catch(function(){showFail("Sorry, we could not confirm your picks went through (the email service is slow right now). Please use the button below to email them to Jeff so nothing is missed.");})
     .then(function(){clearTimeout(timer);sending=false;btn.disabled=false;btn.textContent="Submit Picks to Jeff";});
 });
 document.getElementById("clearbtn").addEventListener("click",function(){sel={};["coach","team","contact"].forEach(function(id){clearBad(document.getElementById(id));});document.getElementById("formerr").style.display="none";document.getElementById("sendok").style.display="none";document.getElementById("sendfail").style.display="none";save();render();document.getElementById("copied").style.display="none";});
