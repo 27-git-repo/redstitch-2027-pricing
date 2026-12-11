@@ -311,7 +311,7 @@ document.getElementById("emailbtn").addEventListener("click",function(){
   };
   function showFail(msg){document.getElementById("sendfailmsg").textContent=msg;fail.style.display="block";}
   var ctl=("AbortController" in window)?new AbortController():null;
-  var timer=setTimeout(function(){if(ctl)ctl.abort();},20000);
+  var timer=setTimeout(function(){if(ctl)ctl.abort();},10000);
   fetch("https://formsubmit.co/ajax/"+EMAIL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload),signal:ctl?ctl.signal:undefined})
     .then(function(r){return r.json().catch(function(){return {};}).then(function(d){return {ok:r.ok,d:d||{}};});})
     .then(function(res){
