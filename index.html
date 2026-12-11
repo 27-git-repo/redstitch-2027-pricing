@@ -307,7 +307,8 @@ document.getElementById("emailbtn").addEventListener("click",function(){
     "Selected Items (Shorthand)":shorthand(ch),
     "Itemized Breakdown":lines,
     "Per-Player Total":money(total(ch)),
-    "Notes":f("notes")||"(none)"
+    "Notes":f("notes")||"(none)",
+    "Picks With Pictures (tap to open)":"https://27-git-repo.github.io/redstitch-2027-pricing/picks.html?i="+encodeURIComponent(ch.map(function(i){return i.key;}).join(","))+"&n="+encodeURIComponent(f("coach"))+"&t="+encodeURIComponent(f("team"))+"&e="+encodeURIComponent(f("contact"))+(f("notes")?"&m="+encodeURIComponent(f("notes")):"")
   };
   function showFail(msg){document.getElementById("sendfailmsg").textContent=msg;fail.style.display="block";}
   var ctl=("AbortController" in window)?new AbortController():null;
