@@ -64,6 +64,11 @@ tr.total td{font-weight:800;font-size:23px;border-top:3px solid #0B2545;border-b
 .clear{background:#fff;color:#0B2545;border:2px solid #0B2545;border-radius:10px;font-size:19px;font-weight:700;padding:12px 18px;min-height:50px;margin-top:16px;cursor:pointer}
 #copied{display:none;margin-top:12px;background:#E6F4EA;color:#14532D;border:2px solid #2E7D32;border-radius:10px;padding:12px 14px;font-size:20px;font-weight:800}
 .note{font-size:17px;color:#3B4A63;margin-top:14px}
+.req{color:#C41E3A;font-weight:800}
+input.bad{border-color:#C41E3A;background:#FDF1F3}
+#formerr{display:none;margin:14px 0 0;background:#FDF1F3;color:#9B1029;border:2px solid #C41E3A;border-radius:10px;padding:12px 14px;font-size:20px;font-weight:800}
+#emailhelp{font-size:18px;color:#3B4A63;margin:12px 0 0}
+.offnote{margin-top:16px;background:#FFF4E0;border:2px solid #E09A1A;border-radius:10px;padding:12px 14px;font-size:20px;font-weight:700;color:#0B2545}
 footer{text-align:center;color:#3B4A63;font-size:17px;padding:26px 14px}
 /* sticky bar */
 #bar{position:fixed;left:0;right:0;bottom:0;background:#0B2545;color:#fff;z-index:50;border-top:4px solid #C41E3A;padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -3px 12px rgba(0,0,0,.25)}
@@ -102,19 +107,22 @@ footer{text-align:center;color:#3B4A63;font-size:17px;padding:26px 14px}
 
 <section id="summary" aria-live="polite">
 <h2>Coach Order Summary &amp; Send Picks</h2>
-<p class="cap" style="margin-top:0">Fill in your info, then email your picks to Jeff or copy them to send as a text.</p>
+<p class="cap" style="margin-top:0">Fill in your info, then email your picks to Jeff. Fields marked <span class="req">*</span> are required.</p>
 <div class="fields">
-<div><label for="coach">Coach Name</label><input id="coach" type="text" autocomplete="name" placeholder="Your name"></div>
-<div><label for="team">Team / Age Group</label><input id="team" type="text" placeholder="e.g. 14U National"></div>
-<div class="full"><label for="contact">Coach Phone or Email (optional)</label><input id="contact" type="text" autocomplete="email" placeholder="Best way to reach you"></div>
+<div><label for="coach">Coach Name <span class="req">*</span></label><input id="coach" type="text" autocomplete="name" placeholder="Your name" required aria-required="true"></div>
+<div><label for="team">Team / Age Group <span class="req">*</span></label><input id="team" type="text" placeholder="e.g. 14U National" required aria-required="true"></div>
+<div class="full"><label for="contact">Coach Email <span class="req">*</span></label><input id="contact" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required aria-required="true"></div>
 <div class="full"><label for="notes">Notes (optional)</label><textarea id="notes" placeholder="Anything Jeff should know"></textarea></div>
 </div>
 <div id="sumbody"></div>
+<div id="formerr" role="alert"></div>
 <div class="btns">
 <a class="big red" id="emailbtn" href="mailto:jeff@27baseball.com">Email Picks to Jeff</a>
-<button class="big navy" id="copybtn" type="button">Copy Summary to Text</button>
+<button class="big navy" id="copybtn" type="button">Copy Summary for Your Team</button>
 </div>
-<div id="copied" role="status">Copied! Paste into a text to Jeff.</div>
+<div id="copied" role="status">Copied! Share with your coaches or team (please submit official picks to Jeff by email only).</div>
+<p id="emailhelp">Tapping <b>Email Picks to Jeff</b> opens your email app with your picks filled in. Review it, then tap <b>Send</b> in your email app.</p>
+<div class="offnote">Official uniform picks must be submitted by email to jeff@27baseball.com&mdash;please do not text orders to Jeff.</div>
 <button class="clear" id="clearbtn" type="button">Clear All Picks</button>
 <p class="note">Nothing is ordered from this page. Jeff will follow up with you after he gets your picks.</p>
 </section>
@@ -200,7 +208,7 @@ function textSummary(){
   var L=["2027 Redstitch National Baseball Picks",""];
   L.push("Coach: "+(f("coach")||"(not entered)"));
   L.push("Team / Age Group: "+(f("team")||"(not entered)"));
-  if(f("contact"))L.push("Contact: "+f("contact"));
+  L.push("Coach Email: "+(f("contact")||"(not entered)"));
   L.push("");
   if(!ch.length){L.push("(No items picked yet)");}
   else{
@@ -211,6 +219,25 @@ function textSummary(){
   if(f("notes")){L.push("");L.push("Notes: "+f("notes"));}
   return L.join("\n");
 }
+function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);}
+function validate(){
+  var missing=[],first=null;
+  function bad(id,msg){var el=document.getElementById(id);el.classList.add("bad");el.setAttribute("aria-invalid","true");missing.push(msg);if(!first)first=el;}
+  if(!chosen().length)missing.push("Pick at least one item above");
+  if(!document.getElementById("coach").value.trim())bad("coach","Coach Name");
+  if(!document.getElementById("team").value.trim())bad("team","Team / Age Group");
+  var em=document.getElementById("contact").value.trim();
+  if(!em)bad("contact","Coach Email");else if(!validEmail(em))bad("contact","a valid Coach Email");
+  var er=document.getElementById("formerr");
+  if(missing.length){
+    er.textContent="Before emailing Jeff, please: "+missing.join(", ")+".";
+    er.style.display="block";
+    if(first)first.focus();else document.querySelector(".toggle").focus();
+    return false;
+  }
+  er.style.display="none";return true;
+}
+function clearBad(el){el.classList.remove("bad");el.removeAttribute("aria-invalid");if(!document.querySelector("input.bad"))document.getElementById("formerr").style.display="none";}
 function subject(){
   var t=document.getElementById("team").value.trim(),c=document.getElementById("coach").value.trim();
   var who=t&&c?t+" / "+c:(t||c||"");
@@ -251,8 +278,9 @@ document.addEventListener("click",function(e){
 document.getElementById("lb").addEventListener("click",function(){this.className="";});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")document.getElementById("lb").className="";});
 document.getElementById("jump").addEventListener("click",function(){document.getElementById("summary").scrollIntoView({behavior:"smooth"});});
-["coach","team","contact","notes"].forEach(function(id){document.getElementById(id).addEventListener("input",render);});
-document.getElementById("clearbtn").addEventListener("click",function(){sel={};save();render();document.getElementById("copied").style.display="none";});
+["coach","team","contact","notes"].forEach(function(id){var el=document.getElementById(id);el.addEventListener("input",function(){clearBad(el);render();});});
+document.getElementById("emailbtn").addEventListener("click",function(e){render();if(!validate()){e.preventDefault();}});
+document.getElementById("clearbtn").addEventListener("click",function(){sel={};["coach","team","contact"].forEach(function(id){clearBad(document.getElementById(id));});document.getElementById("formerr").style.display="none";save();render();document.getElementById("copied").style.display="none";});
 document.getElementById("copybtn").addEventListener("click",function(){
   var txt=textSummary(),done=function(){var c=document.getElementById("copied");c.style.display="block";};
   function fb(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);done();}
