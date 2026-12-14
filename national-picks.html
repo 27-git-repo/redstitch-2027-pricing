@@ -26,6 +26,8 @@ NAT.forEach(function(u){
   items.push({key:"u"+u[0]+"j",img:SPJ[u[0]],alt:"Uniform "+u[0]+" "+u[1]+" jersey",setlabel:"Jersey (sold separately)",title:"Uniform "+u[0]+" Jersey: "+u[1],detail:"Button-up jersey",price:72});
   items.push({key:"u"+u[0]+"p",img:SPP[u[0]],alt:"Uniform "+u[0]+" "+u[1]+" pants",setlabel:"Pants (sold separately)",title:"Uniform "+u[0]+" Pants: "+u[1],detail:u[2],price:75});
 });
+items.push({key:"bag",img:"img/uniform-3-v2.jpg",alt:"Redstitch team bat bag with navy RS logo",title:"Bat Bag",detail:"Redstitch team bat bag",price:70});
+items.push({key:"helmet",img:"img/helmet-rx2.jpg",alt:"Rawlings RX2 batting helmet with jaw guard",title:"RX2 Helmet",detail:"Rawlings RX2 batting helmet with jaw guard \u2014 Matte finish, NOCSAE certified",price:70});
 items.push({key:"u9",img:"img/combo-9.jpg",alt:"Uniform 9 Red / Navy Pinstripe jersey and pants",setlabel:"Button-Up Uniform Set",banner:"NATIONAL TEAM ONLY",title:"Uniform 9: Red / Navy Pinstripe",detail:"Button-up jersey | Red / navy pinstripe pants (custom)",price:147});
 
 function money(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}

@@ -106,6 +106,9 @@ footer{text-align:center;color:#3B4A63;font-size:17px;padding:26px 14px}
 <p class="cap">Jerseys are $72 each and pants are $75 each, except Uniform 9 (one full set). Price is per player.</p>
 <div class="grid" id="g-uniform"></div>
 
+<h2 class="sec">Gear</h2>
+<div class="grid" id="g-gear"></div>
+
 <section id="summary" aria-live="polite">
 <h2>Coach Order Summary</h2>
 <p class="cap" style="margin-top:0">Fill in your info, then submit your picks to Jeff. Fields marked <span class="req">*</span> are required.</p>
@@ -191,6 +194,8 @@ NAT.forEach(function(u){
 var u9=allItems.filter(function(x){return x.key==="u9";})[0];
 items.push(u9);
 cards.push({key:"u9",split:false,n:9,title:u9.title,detail:u9.detail,img:u9.img,w:u9.w,h:u9.h,alt:u9.alt,banner:u9.banner,setlabel:u9.setlabel,price:u9.price,picks:[u9]});
+// Gear: the same Bat Bag and RX2 Helmet as the main page (same pictures, prices, and one Add button each; neither has size or color options).
+["bag","helmet"].forEach(function(k){var g=allItems.filter(function(x){return x.key===k;})[0];items.push(g);cards.push({key:g.key,split:false,gear:true,title:g.title,detail:g.detail,img:g.img,w:g.w,h:g.h,alt:g.alt,price:g.price,picks:[g]});});
 var sel={};
 try{sel=JSON.parse(localStorage.getItem("rs27picks-national")||"{}")||{};}catch(e){sel={};}
 if(sel.u1||sel.u2||sel.u4){["u1","u2","u4"].forEach(function(k){if(sel[k]){sel[k+"j"]=1;sel[k+"p"]=1;delete sel[k];}});}
@@ -200,16 +205,16 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp
 
 function build(){
   cards.forEach(function(c,i){
-    var host=document.getElementById("g-uniform");
+    var host=document.getElementById(c.gear?"g-gear":"g-uniform");
     var d=document.createElement("div");d.className="card";d.id="card-"+c.key;
     var h="";
     if(c.banner)h+='<div class="banner">'+esc(c.banner)+'</div>';
-    h+='<button type="button" class="imgbtn" data-zoom="'+c.key+'" aria-label="Zoom '+esc(c.title)+'"><img src="'+c.img+'" width="'+c.w+'" height="'+c.h+'" alt="'+esc(c.alt)+'"'+(i>1?' loading="lazy"':'')+' decoding="async"></button>';
+    h+='<button type="button" class="imgbtn" data-zoom="'+c.key+'" aria-label="Zoom '+esc(c.title)+'"><img src="'+c.img+'" width="'+c.w+'" height="'+c.h+'" alt="'+esc(c.alt)+'"'+((i>1||c.gear)?' loading="lazy"':'')+' decoding="async"></button>';
     h+='<div class="body">';
-    h+='<div class="label">'+(c.split?'Jersey and pants sold separately':esc(c.setlabel))+'</div>';
+    if(!c.gear)h+='<div class="label">'+(c.split?'Jersey and pants sold separately':esc(c.setlabel))+'</div>';
     h+='<div class="title">'+esc(c.title)+'</div><div class="detail">'+esc(c.detail)+'</div>';
     if(c.split)h+='<div class="rates">Jersey '+money(JP)+' &bull; Pants '+money(PP)+' <small>each, per player</small></div>';
-    else h+='<div class="price">'+money(c.price)+' <small>per player (set)</small></div>';
+    else h+='<div class="price">'+money(c.price)+' <small>per player'+(c.gear?'':' (set)')+'</small></div>';
     h+='<button type="button" class="zoombtn" data-zoom="'+c.key+'">Zoom (big view)</button>';
     h+='<div class="picks">';
     c.picks.forEach(function(it){h+='<button type="button" class="toggle" data-key="'+it.key+'" aria-pressed="false"><span class="box"></span><span class="tl">'+esc(it.add)+'</span></button>';});
@@ -221,11 +226,16 @@ function chosen(){return items.filter(function(it){return sel[it.key];});}
 function shorthand(ch){
   var u=[];
   cards.forEach(function(c){
+    if(c.gear)return;
     var got=c.picks.filter(function(p){return sel[p.key];});
     if(!got.length)return;
     u.push(c.split?c.n+" ("+got.map(function(p){return p.word.toLowerCase();}).join(", ")+")":String(c.n));
   });
-  return u.length?"Uniforms: "+u.join(", "):"";
+  var g=ch.filter(function(i){return i.kind==="gear";}).map(function(i){return i.name;});
+  var p=[];
+  if(u.length)p.push("Uniforms: "+u.join(", "));
+  if(g.length)p.push(g.join(", "));
+  return p.join(" | ");
 }
 function total(ch){return ch.reduce(function(a,i){return a+i.price;},0);}
 function textSummary(){
@@ -305,7 +315,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")document.get
 document.getElementById("jump").addEventListener("click",function(){document.getElementById("summary").scrollIntoView({behavior:"smooth"});});
 ["coach","team","contact","notes"].forEach(function(id){var el=document.getElementById(id);el.addEventListener("input",function(){clearBad(el);render();});});
 var sending=false;
-var PAGE_VERSION="202612141300";
+var PAGE_VERSION="202612141400";
 function checkVersion(){fetch("national-version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){if(d&&d.v&&d.v!==PAGE_VERSION&&!sending)location.reload();}).catch(function(){});}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)checkVersion();});
 window.addEventListener("pageshow",function(e){if(e.persisted)checkVersion();});
