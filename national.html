@@ -194,8 +194,8 @@ NAT.forEach(function(u){
 var u9=allItems.filter(function(x){return x.key==="u9";})[0];
 items.push(u9);
 cards.push({key:"u9",split:false,n:9,title:u9.title,detail:u9.detail,img:u9.img,w:u9.w,h:u9.h,alt:u9.alt,banner:u9.banner,setlabel:u9.setlabel,price:u9.price,picks:[u9]});
-// Gear: the same Bat Bag and RX2 Helmet as the main page (same pictures, prices, and one Add button each; neither has size or color options).
-["bag","helmet"].forEach(function(k){var g=allItems.filter(function(x){return x.key===k;})[0];items.push(g);cards.push({key:g.key,split:false,gear:true,title:g.title,detail:g.detail,img:g.img,w:g.w,h:g.h,alt:g.alt,price:g.price,picks:[g]});});
+// Gear: the same Bat Bag, RX2 Helmet and Yadi Catcher's Bag as the main page (same pictures, prices, and one Add button each; none has size or color options).
+["bag","helmet","catcher"].forEach(function(k){var g=allItems.filter(function(x){return x.key===k;})[0];items.push(g);cards.push({key:g.key,split:false,gear:true,title:g.title,detail:g.detail,img:g.img,w:g.w,h:g.h,alt:g.alt,price:g.price,picks:[g]});});
 var sel={};
 try{sel=JSON.parse(localStorage.getItem("rs27picks-national")||"{}")||{};}catch(e){sel={};}
 if(sel.u1||sel.u2||sel.u4){["u1","u2","u4"].forEach(function(k){if(sel[k]){sel[k+"j"]=1;sel[k+"p"]=1;delete sel[k];}});}
@@ -315,7 +315,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")document.get
 document.getElementById("jump").addEventListener("click",function(){document.getElementById("summary").scrollIntoView({behavior:"smooth"});});
 ["coach","team","contact","notes"].forEach(function(id){var el=document.getElementById(id);el.addEventListener("input",function(){clearBad(el);render();});});
 var sending=false;
-var PAGE_VERSION="202612141400";
+var PAGE_VERSION="202612141500";
 function checkVersion(){fetch("national-version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){if(d&&d.v&&d.v!==PAGE_VERSION&&!sending)location.reload();}).catch(function(){});}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)checkVersion();});
 window.addEventListener("pageshow",function(e){if(e.persisted)checkVersion();});
