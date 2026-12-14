@@ -40,6 +40,9 @@ p.cap{margin:6px 0 16px;font-size:19px;color:#3B4A63}
 .toggle .box{width:30px;height:30px;border:3px solid #fff;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:24px;line-height:1;flex:none}
 .toggle[aria-pressed=true]{background:#C41E3A}
 .toggle[aria-pressed=true] .box{background:#fff;color:#C41E3A}
+.picks{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.picks .toggle{margin-top:0;font-size:20px;padding:12px 10px}
+.rates{font-size:19px;font-weight:700;color:#0B2545}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 /* summary */
 #summary{background:#fff;border-radius:14px;box-shadow:0 1px 6px rgba(11,37,69,.15);padding:20px 16px;margin-top:34px;border-top:8px solid #0B2545}
@@ -97,10 +100,10 @@ footer{text-align:center;color:#3B4A63;font-size:17px;padding:26px 14px}
 </div></header>
 
 <main class="wrap">
-<div class="howto"><b>How it works:</b> Tap <b>Add</b> on each item you want. Each uniform is a full set (jersey and pants together). Your running total stays at the bottom of the screen. When you are done, tap <b>Jump to Summary</b> and send your picks to Jeff. Tap any picture to see it full screen.</div>
+<div class="howto"><b>How it works:</b> Tap <b>Add</b> on each item you want. On Uniforms 2, 1 and 4, the jersey and the pants are sold separately: pick the jersey, the pants, or both. Uniform 9 is one full set. Your running total stays at the bottom of the screen. When you are done, tap <b>Jump to Summary</b> and send your picks to Jeff. Tap any picture to see it full screen.</div>
 
 <h2 class="sec">Uniforms</h2>
-<p class="cap">Jersey and pants are ordered together. Price is per player.</p>
+<p class="cap">Jerseys are $72 each and pants are $75 each, except Uniform 9 (one full set). Price is per player.</p>
 <div class="grid" id="g-uniform"></div>
 
 <section id="summary" aria-live="polite">
@@ -162,50 +165,67 @@ var U=[
 [13,"Red Front / Navy Sleeves","Crewneck Quick-Turn jersey | White pants, single red pipe",P110,"Crewneck Quick-Turn Uniform + Stock Pants"],
 [14,"Navy Front / Red Sleeves","Crewneck Quick-Turn jersey | White pants, single navy pipe",P110,"Crewneck Quick-Turn Uniform + Stock Pants"]
 ];
-var items=[]; // {key,kind,n,label,short,price,img,alt,title,detail,banner,setlabel}
-U.forEach(function(u){items.push({key:"u"+u[0],kind:"uniform",n:u[0],name:"Uniform "+u[0],title:"Uniform "+u[0]+": "+u[1],detail:u[2],price:u[3],setlabel:u[4],img:"img/combo-"+u[0]+".jpg",w:1297,h:1500,alt:"Uniform "+u[0]+" "+u[1]+" jersey and pants",banner:u[5],add:"Add Uniform "+u[0],line:"Uniform "+u[0]+" - "+u[1]+" ("+u[4]+")"});});
-[1,2,3].forEach(function(n){items.push({key:"h"+n,kind:"hat",n:n,name:"Flex Fit Hat "+n,title:"Flex Fit Hat "+n,detail:"Flex Fit hat with the Redstitch RS logo",price:30,img:"img/hat-"+n+".jpg",w:1400,h:856,alt:"Flex Fit Hat "+n,add:"Add Flex Fit Hat "+n,line:"Flex Fit Hat "+n});});
-items.push({key:"bag",kind:"gear",name:"Bat Bag",title:"Bat Bag",detail:"Redstitch team bat bag",price:70,img:"img/uniform-3-v2.jpg",w:920,h:1140,alt:"Redstitch team bat bag with navy RS logo",add:"Add Bat Bag",line:"Bat Bag - Redstitch team bat bag"});
-items.push({key:"helmet",kind:"gear",name:"RX2 Helmet",title:"RX2 Helmet",detail:"Rawlings RX2 batting helmet with jaw guard \u2014 Matte finish, NOCSAE certified",price:70,img:"img/helmet-rx2.jpg",w:1400,h:1113,alt:"Rawlings RX2 batting helmet with jaw guard",add:"Add RX2 Helmet",line:"RX2 Helmet - Rawlings RX2 batting helmet with jaw guard"});
-items.push({key:"catcher",kind:"gear",name:"Yadi Catcher's Bag",title:"Yadi Catcher's Bag",detail:"Rawlings Yadi 2 wheeled catcher's bag, Red \u2014 Fits a full catcher's set, two gloves, and up to six bats",price:230,img:"img/catchers-bag.jpg",w:800,h:390,alt:"Red Rawlings Yadi 2 wheeled catcher's bag",add:"Add Yadi Catcher's Bag",line:"Yadi Catcher's Bag - Rawlings Yadi 2 wheeled catcher's bag, Red"});
+var allItems=[]; // {key,kind,n,label,short,price,img,alt,title,detail,banner,setlabel}
+U.forEach(function(u){allItems.push({key:"u"+u[0],kind:"uniform",n:u[0],name:"Uniform "+u[0],title:"Uniform "+u[0]+": "+u[1],detail:u[2],price:u[3],setlabel:u[4],img:"img/combo-"+u[0]+".jpg",w:1297,h:1500,alt:"Uniform "+u[0]+" "+u[1]+" jersey and pants",banner:u[5],add:"Add Uniform "+u[0],line:"Uniform "+u[0]+" - "+u[1]+" ("+u[4]+")"});});
+[1,2,3].forEach(function(n){allItems.push({key:"h"+n,kind:"hat",n:n,name:"Flex Fit Hat "+n,title:"Flex Fit Hat "+n,detail:"Flex Fit hat with the Redstitch RS logo",price:30,img:"img/hat-"+n+".jpg",w:1400,h:856,alt:"Flex Fit Hat "+n,add:"Add Flex Fit Hat "+n,line:"Flex Fit Hat "+n});});
+allItems.push({key:"bag",kind:"gear",name:"Bat Bag",title:"Bat Bag",detail:"Redstitch team bat bag",price:70,img:"img/uniform-3-v2.jpg",w:920,h:1140,alt:"Redstitch team bat bag with navy RS logo",add:"Add Bat Bag",line:"Bat Bag - Redstitch team bat bag"});
+allItems.push({key:"helmet",kind:"gear",name:"RX2 Helmet",title:"RX2 Helmet",detail:"Rawlings RX2 batting helmet with jaw guard \u2014 Matte finish, NOCSAE certified",price:70,img:"img/helmet-rx2.jpg",w:1400,h:1113,alt:"Rawlings RX2 batting helmet with jaw guard",add:"Add RX2 Helmet",line:"RX2 Helmet - Rawlings RX2 batting helmet with jaw guard"});
+allItems.push({key:"catcher",kind:"gear",name:"Yadi Catcher's Bag",title:"Yadi Catcher's Bag",detail:"Rawlings Yadi 2 wheeled catcher's bag, Red \u2014 Fits a full catcher's set, two gloves, and up to six bats",price:230,img:"img/catchers-bag.jpg",w:800,h:390,alt:"Red Rawlings Yadi 2 wheeled catcher's bag",add:"Add Yadi Catcher's Bag",line:"Yadi Catcher's Bag - Rawlings Yadi 2 wheeled catcher's bag, Red"});
 
-var NATIONAL=["u2","u1","u4","u9"];
-items=NATIONAL.map(function(k){return items.filter(function(x){return x.key===k;})[0];});
-// National tail lettering: Uniforms 1 and 2 use the National jersey mockups (NATIONAL in the tail). Uniform 9 already has it; Uniform 4 (white USA top) stays as is.
-items.forEach(function(it){if(it.key==="u1"||it.key==="u2")it.img="img/combo-"+it.n+"-national.jpg";});
+var JP=72,PP=75;
+// National page: Uniforms 2, 1 and 4 are sold as separate jersey ($72) and pants ($75) picks. Uniform 9 stays one set.
+// Tails: Uniforms 1 and 2 use the National jersey mockups (NATIONAL in the tail). Uniform 9 already has it; Uniform 4 (white USA top) stays as is.
+// Uniform 4 uses the original custom white pants with navy and red piping.
+var NAT=[
+{n:2,name:"Grey",pd:"Grey pants (custom)",img:"img/combo-2-national.jpg"},
+{n:1,name:"Navy / White Pinstripe",pd:"Navy / white pinstripe pants (custom)",img:"img/combo-1-national.jpg"},
+{n:4,name:"White Stars & Stripes",pd:"White pants, navy / red piping (custom)",img:"img/combo-4-custom.jpg"}];
+var cards=[];
+var items=[];
+NAT.forEach(function(u){
+  var j={key:"u"+u.n+"j",kind:"jersey",n:u.n,name:"Uniform "+u.n+" Jersey",price:JP,line:"Uniform "+u.n+" Jersey - "+u.name,add:"Add Jersey \u2013 $"+JP,word:"Jersey"};
+  var p={key:"u"+u.n+"p",kind:"pants",n:u.n,name:"Uniform "+u.n+" Pants",price:PP,line:"Uniform "+u.n+" Pants - "+u.name+" (custom)",add:"Add Pants \u2013 $"+PP,word:"Pants"};
+  items.push(j,p);
+  cards.push({key:"u"+u.n,split:true,n:u.n,title:"Uniform "+u.n+": "+u.name,detail:"Button-up jersey | "+u.pd,img:u.img,w:1395,h:1500,alt:"Uniform "+u.n+" "+u.name+" jersey and pants",picks:[j,p]});
+});
+var u9=allItems.filter(function(x){return x.key==="u9";})[0];
+items.push(u9);
+cards.push({key:"u9",split:false,n:9,title:u9.title,detail:u9.detail,img:u9.img,w:u9.w,h:u9.h,alt:u9.alt,banner:u9.banner,setlabel:u9.setlabel,price:u9.price,picks:[u9]});
 var sel={};
 try{sel=JSON.parse(localStorage.getItem("rs27picks-national")||"{}")||{};}catch(e){sel={};}
+if(sel.u1||sel.u2||sel.u4){["u1","u2","u4"].forEach(function(k){if(sel[k]){sel[k+"j"]=1;sel[k+"p"]=1;delete sel[k];}});}
 function save(){try{localStorage.setItem("rs27picks-national",JSON.stringify(sel));}catch(e){}}
 function money(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 
 function build(){
-  items.forEach(function(it,i){
-    var host=document.getElementById(it.kind==="uniform"?"g-uniform":it.kind==="hat"?"g-hat":"g-gear");
-    var d=document.createElement("div");d.className="card";d.id="card-"+it.key;
+  cards.forEach(function(c,i){
+    var host=document.getElementById("g-uniform");
+    var d=document.createElement("div");d.className="card";d.id="card-"+c.key;
     var h="";
-    if(it.banner)h+='<div class="banner">'+esc(it.banner)+'</div>';
-    h+='<button type="button" class="imgbtn" data-zoom="'+it.key+'" aria-label="Zoom '+esc(it.name)+'"><img src="'+it.img+'" width="'+it.w+'" height="'+it.h+'" alt="'+esc(it.alt)+'"'+(i>1?' loading="lazy"':'')+' decoding="async"></button>';
+    if(c.banner)h+='<div class="banner">'+esc(c.banner)+'</div>';
+    h+='<button type="button" class="imgbtn" data-zoom="'+c.key+'" aria-label="Zoom '+esc(c.title)+'"><img src="'+c.img+'" width="'+c.w+'" height="'+c.h+'" alt="'+esc(c.alt)+'"'+(i>1?' loading="lazy"':'')+' decoding="async"></button>';
     h+='<div class="body">';
-    if(it.kind==="uniform")h+='<div class="label">'+esc(it.setlabel)+'</div>';
-    h+='<div class="title">'+esc(it.title)+'</div><div class="detail">'+esc(it.detail)+'</div>';
-    h+='<div class="price">'+money(it.price)+' <small>per player'+(it.kind==="uniform"?" (set)":"")+'</small></div>';
-    h+='<button type="button" class="zoombtn" data-zoom="'+it.key+'">Zoom (big view)</button>';
-    h+='<button type="button" class="toggle" data-key="'+it.key+'" aria-pressed="false"><span class="box"></span><span class="tl">'+esc(it.add)+'</span></button>';
-    h+='</div>';
+    h+='<div class="label">'+(c.split?'Jersey and pants sold separately':esc(c.setlabel))+'</div>';
+    h+='<div class="title">'+esc(c.title)+'</div><div class="detail">'+esc(c.detail)+'</div>';
+    if(c.split)h+='<div class="rates">Jersey '+money(JP)+' &bull; Pants '+money(PP)+' <small>each, per player</small></div>';
+    else h+='<div class="price">'+money(c.price)+' <small>per player (set)</small></div>';
+    h+='<button type="button" class="zoombtn" data-zoom="'+c.key+'">Zoom (big view)</button>';
+    h+='<div class="picks">';
+    c.picks.forEach(function(it){h+='<button type="button" class="toggle" data-key="'+it.key+'" aria-pressed="false"><span class="box"></span><span class="tl">'+esc(it.add)+'</span></button>';});
+    h+='</div></div>';
     d.innerHTML=h;host.appendChild(d);
   });
 }
 function chosen(){return items.filter(function(it){return sel[it.key];});}
 function shorthand(ch){
-  var u=ch.filter(function(i){return i.kind==="uniform";}).map(function(i){return i.n;});
-  var h=ch.filter(function(i){return i.kind==="hat";}).map(function(i){return i.n;});
-  var g=ch.filter(function(i){return i.kind==="gear";}).map(function(i){return i.name;});
-  var p=[];
-  if(u.length)p.push("Uniforms: "+u.join(", "));
-  if(h.length)p.push("Flex Fit Hats: "+h.join(", "));
-  if(g.length)p.push(g.join(", "));
-  return p.join(" | ");
+  var u=[];
+  cards.forEach(function(c){
+    var got=c.picks.filter(function(p){return sel[p.key];});
+    if(!got.length)return;
+    u.push(c.split?c.n+" ("+got.map(function(p){return p.word.toLowerCase();}).join(", ")+")":String(c.n));
+  });
+  return u.length?"Uniforms: "+u.join(", "):"";
 }
 function total(ch){return ch.reduce(function(a,i){return a+i.price;},0);}
 function textSummary(){
@@ -255,9 +275,9 @@ function render(){
     b.setAttribute("aria-pressed",on?"true":"false");
     b.querySelector(".box").textContent=on?"\u2713":"";
     var it=items.filter(function(x){return x.key===b.getAttribute("data-key");})[0];
-    b.querySelector(".tl").textContent=on?"Added \u2013 tap to remove":it.add;
-    document.getElementById("card-"+it.key).className="card"+(on?" on":"");
+    b.querySelector(".tl").textContent=on?(it.word?it.word+" added \u2013 remove":"Added \u2013 tap to remove"):it.add;
   });
+  cards.forEach(function(c){document.getElementById("card-"+c.key).className="card"+(c.picks.some(function(p){return sel[p.key];})?" on":"");});
   document.getElementById("barcount").textContent=ch.length+(ch.length===1?" item picked":" items picked");
   document.getElementById("bartotal").textContent=money(tot);
   var sb=document.getElementById("sumbody");
@@ -276,7 +296,7 @@ document.addEventListener("click",function(e){
   var t=e.target.closest("[data-key]");
   if(t){var k=t.getAttribute("data-key");if(sel[k])delete sel[k];else sel[k]=1;save();render();return;}
   var z=e.target.closest("[data-zoom]");
-  if(z){var it=items.filter(function(x){return x.key===z.getAttribute("data-zoom");})[0];
+  if(z){var it=cards.filter(function(x){return x.key===z.getAttribute("data-zoom");})[0];
     document.getElementById("lbimg").src=it.img;document.getElementById("lbimg").alt=it.alt;
     document.getElementById("lbcap").textContent=it.title;document.getElementById("lb").className="open";return;}
 });
@@ -285,7 +305,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")document.get
 document.getElementById("jump").addEventListener("click",function(){document.getElementById("summary").scrollIntoView({behavior:"smooth"});});
 ["coach","team","contact","notes"].forEach(function(id){var el=document.getElementById(id);el.addEventListener("input",function(){clearBad(el);render();});});
 var sending=false;
-var PAGE_VERSION="202612141100";
+var PAGE_VERSION="202612141300";
 function checkVersion(){fetch("national-version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){if(d&&d.v&&d.v!==PAGE_VERSION&&!sending)location.reload();}).catch(function(){});}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)checkVersion();});
 window.addEventListener("pageshow",function(e){if(e.persisted)checkVersion();});
@@ -300,8 +320,8 @@ document.getElementById("emailbtn").addEventListener("click",function(){
   sending=true;btn.disabled=true;btn.textContent="Sending...";
   var f=function(id){return document.getElementById(id).value.trim();};
   var ch=chosen();
-  var picksUrl="https://27-git-repo.github.io/redstitch-2027-pricing/picks.html?i="+encodeURIComponent(ch.map(function(i){return i.key;}).join(","))+"&n="+encodeURIComponent(f("coach"))+"&t="+encodeURIComponent(f("team"))+"&e="+encodeURIComponent(f("contact"))+(f("notes")?"&m="+encodeURIComponent(f("notes")):"");
-  var payload={coachName:f("coach"),team:f("team"),coachEmail:f("contact"),notes:f("notes"),selectedIds:ch.map(function(i){return i.key;}),picksUrl:picksUrl};
+  var picksUrl="https://27-git-repo.github.io/redstitch-2027-pricing/national-picks.html?i="+encodeURIComponent(ch.map(function(i){return i.key;}).join(","))+"&n="+encodeURIComponent(f("coach"))+"&t="+encodeURIComponent(f("team"))+"&e="+encodeURIComponent(f("contact"))+(f("notes")?"&m="+encodeURIComponent(f("notes")):"");
+  var payload={coachName:f("coach"),team:f("team"),coachEmail:f("contact"),notes:f("notes"),selectedIds:ch.map(function(i){return i.key;}),store:"national",picksUrl:picksUrl};
   function showFail(msg){document.getElementById("sendfailmsg").textContent=msg;fail.style.display="block";}
   var ctl=("AbortController" in window)?new AbortController():null;
   var timer=setTimeout(function(){if(ctl)ctl.abort();},20000);
