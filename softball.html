@@ -103,7 +103,7 @@ footer{text-align:center;color:#3B4A63;font-size:17px;padding:26px 14px}
 <div class="howto"><b>How it works:</b> Tap <b>Add</b> on each item you want. Each uniform is a full set (jersey and pants together). Your running total stays at the bottom of the screen. When you are done, tap <b>Jump to Summary</b> and send your picks to Jeff. Tap any picture to see it full screen.</div>
 
 <h2 class="sec">Uniforms</h2>
-<p class="cap">Each uniform is an Easton full-button fastpitch jersey with stock pants. The Navy Pinstripe uniform comes with matching navy / white pinstripe pants; the others come with stock pants that have a single side pipe. Price is per player.</p>
+<p class="cap">Each uniform is an Easton 2-button fastpitch jersey with stock pants. The Navy Pinstripe uniform comes with matching navy / white pinstripe pants; the others come with stock pants that have a single side pipe. Price is per player.</p>
 <div class="grid" id="g-uniform"></div>
 
 <h2 class="sec">Optional Gear</h2>
@@ -150,7 +150,7 @@ footer{text-align:center;color:#3B4A63;font-size:17px;padding:26px 14px}
 (function(){
 var EMAIL="jeff@27baseball.com";
 // Softball design selection with 2027 Easton softball pricing (per player).
-var V="?v=202612171050";
+var V="?v=202612171115";
 var S=[
 [1,"Navy / White","White stock pants, single navy pipe","01-easton-softball-navy",127],
 [2,"Red / White","White stock pants, single red pipe","02-easton-softball-red",127],
@@ -162,7 +162,7 @@ var S=[
 [8,"Baby Blue Pinstripe","White stock pants, single baby blue pipe","07-easton-softball-baby-blue-pinstripe",127],
 [9,"White Stars & Stripes","White stock pants, single navy pipe","08-easton-softball-white-stars-stripes",127]
 ];
-var items=S.map(function(u){return {key:"sb"+u[0],kind:"uniform",n:u[0],name:"Uniform "+u[0],title:"Uniform "+u[0]+": "+u[1],detail:"Full-button jersey | "+u[2],price:u[4],img:"img/softball/"+u[3]+".jpg"+V,w:2400,h:2580,alt:"Uniform "+u[0]+" "+u[1]+" Easton softball jersey and stock pants",add:"Add Uniform "+u[0],line:"Uniform "+u[0]+" - "+u[1]+" ("+u[2]+")"};});
+var items=S.map(function(u){return {key:"sb"+u[0],kind:"uniform",n:u[0],name:"Uniform "+u[0],title:"Uniform "+u[0]+": "+u[1],detail:"2-button jersey | "+u[2],price:u[4],img:"img/softball/"+u[3]+".jpg"+V,w:2400,h:2580,alt:"Uniform "+u[0]+" "+u[1]+" Easton softball jersey and stock pants",add:"Add Uniform "+u[0],line:"Uniform "+u[0]+" - "+u[1]+" ("+u[2]+")"};});
 items.push({key:"batbag",kind:"gear",name:"Easton Bat Bag",title:"Easton Bat Bag",detail:"Red Easton team bat backpack with RedStitch logo",price:89.99,img:"img/softball/bat-bag.jpg"+V,w:864,h:1152,alt:"Red Easton team bat backpack with RedStitch logo on the center front panel",add:"Add Easton Bat Bag",line:"Easton Bat Bag - Red Easton team bat backpack with RedStitch logo"});
 items.push({key:"helmet",kind:"gear",name:"Easton Helmet",title:"Easton Helmet",detail:"Easton fastpitch batting helmet with facemask (Matte White)",price:69,img:"img/softball/helmet-easton.jpg"+V,w:1518,h:1122,alt:"Easton fastpitch batting helmet with white facemask, matte white",add:"Add Easton Helmet",line:"Easton Helmet - Easton fastpitch batting helmet with facemask (Matte White)"});
 var sel={};
@@ -176,7 +176,7 @@ function build(){
     var d=document.createElement("div");d.className="card";d.id="card-"+c.key;
     var h='<button type="button" class="imgbtn" data-zoom="'+c.key+'" aria-label="Zoom '+esc(c.title)+'"><img src="'+c.img+'" width="'+c.w+'" height="'+c.h+'" alt="'+esc(c.alt)+'"'+(i>1?' loading="lazy"':'')+' decoding="async"></button>';
     h+='<div class="body">';
-    if(c.kind==="uniform")h+='<div class="label">Easton Full-Button Uniform + Stock Pants</div>';
+    if(c.kind==="uniform")h+='<div class="label">Easton 2-Button Uniform + Stock Pants</div>';
     h+='<div class="title">'+esc(c.title)+'</div><div class="detail">'+esc(c.detail)+'</div>';
     h+='<div class="price">'+money(c.price)+' <small>per player'+(c.kind==="uniform"?" (set)":"")+'</small></div>';
     h+='<button type="button" class="zoombtn" data-zoom="'+c.key+'">Zoom (big view)</button>';
@@ -267,7 +267,7 @@ document.getElementById("lb").addEventListener("click",function(){this.className
 document.addEventListener("keydown",function(e){if(e.key==="Escape")document.getElementById("lb").className="";});
 document.getElementById("jump").addEventListener("click",function(){document.getElementById("summary").scrollIntoView({behavior:"smooth"});});
 ["coach","team","contact","notes"].forEach(function(id){var el=document.getElementById(id);el.addEventListener("input",function(){clearBad(el);render();});});
-var PAGE_VERSION="202612171050";
+var PAGE_VERSION="202612171115";
 function checkVersion(){fetch("softball-version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){if(d&&d.v&&d.v!==PAGE_VERSION)location.reload();}).catch(function(){});}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)checkVersion();});
 window.addEventListener("pageshow",function(e){if(e.persisted)checkVersion();});
