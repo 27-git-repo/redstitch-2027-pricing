@@ -96,15 +96,19 @@ footer{text-align:center;color:#3B4A63;font-size:17px;padding:26px 14px}
 <body>
 <header><div class="wrap">
 <h1>2027 Redstitch National XIV Softball Uniform Picks</h1>
-<p>Easton Fastpitch Softball. Pick your uniform designs.</p>
+<p>Easton Fastpitch Softball. Pick your uniform designs and gear. Your per-player total updates as you go.</p>
 </div></header>
 
 <main class="wrap">
-<div class="howto"><b>How it works:</b> Tap <b>Add</b> on each uniform you want. Your picks stay at the bottom of the screen. When you are done, tap <b>Jump to Summary</b> and send your picks to Jeff. Tap any picture to see it full screen.</div>
+<div class="howto"><b>How it works:</b> Tap <b>Add</b> on each item you want. Each uniform is a full set (jersey and pants together). Your running total stays at the bottom of the screen. When you are done, tap <b>Jump to Summary</b> and send your picks to Jeff. Tap any picture to see it full screen.</div>
 
 <h2 class="sec">Uniforms</h2>
-<p class="cap">Each uniform is an Easton full-button fastpitch jersey with stock pants. The Navy Pinstripe uniform comes with matching navy / white pinstripe pants; the others come with stock pants that have a single side pipe.</p>
+<p class="cap">Each uniform is an Easton full-button fastpitch jersey with stock pants. The Navy Pinstripe uniform comes with matching navy / white pinstripe pants; the others come with stock pants that have a single side pipe. Price is per player.</p>
 <div class="grid" id="g-uniform"></div>
+
+<h2 class="sec">Optional Gear</h2>
+<p class="cap">Add the Easton bat bag or Easton helmet if you want them.</p>
+<div class="grid" id="g-gear"></div>
 
 <section id="summary" aria-live="polite">
 <h2>Coach Order Summary</h2>
@@ -131,7 +135,7 @@ footer{text-align:center;color:#3B4A63;font-size:17px;padding:26px 14px}
 <footer>27 Baseball &bull; Redstitch 2027 National XIV Softball</footer>
 
 <div id="bar"><div class="in">
-<div><div class="t1" id="barcount">0 uniforms picked</div><div class="t2" id="barsub">Tap Add on the uniforms you want</div></div>
+<div><div class="t1" id="barcount">0 items picked</div><div class="t2">Per-Player Total: <span id="bartotal">$0.00</span></div></div>
 <button type="button" id="jump">Jump to Summary</button>
 </div></div>
 
@@ -145,36 +149,51 @@ footer{text-align:center;color:#3B4A63;font-size:17px;padding:26px 14px}
 <script>
 (function(){
 var EMAIL="jeff@27baseball.com";
-// Softball design selection. No prices are shown: 2027 Easton softball pricing has not been set yet.
+// Softball design selection with 2027 Easton softball pricing (per player).
+var V="?v=202612171050";
 var S=[
-[1,"Navy","White stock pants, single navy pipe","01-easton-softball-navy"],
-[2,"Red","White stock pants, single red pipe","02-easton-softball-red"],
-[3,"White","White stock pants, single red pipe","03-easton-softball-white"],
-[4,"Grey","Grey stock pants, single red pipe","04-easton-softball-grey"],
-[5,"Navy Pinstripe","Matching navy / white pinstripe pants","05-easton-softball-navy-pinstripe"],
-[6,"Baby Blue","White stock pants, single baby blue pipe","06-easton-softball-baby-blue"],
-[7,"Baby Blue Pinstripe","White stock pants, single baby blue pipe","07-easton-softball-baby-blue-pinstripe"],
-[8,"White Stars & Stripes","White stock pants, single navy pipe","08-easton-softball-white-stars-stripes"]
+[1,"Navy / White","White stock pants, single navy pipe","01-easton-softball-navy",127],
+[2,"Red / White","White stock pants, single red pipe","02-easton-softball-red",127],
+[3,"White / White","White stock pants, single red pipe","03-easton-softball-white",127],
+[4,"Grey / Grey","Grey stock pants, single red pipe","04-easton-softball-grey",127],
+[5,"Navy Pinstripe","Matching navy / white pinstripe pants","05-easton-softball-navy-pinstripe",147],
+[6,"Navy / Navy","Navy stock pants, single white pipe","09-easton-softball-navy-navy",127],
+[7,"Baby Blue / White","White stock pants, single baby blue pipe","06-easton-softball-baby-blue",127],
+[8,"Baby Blue Pinstripe","White stock pants, single baby blue pipe","07-easton-softball-baby-blue-pinstripe",127],
+[9,"White Stars & Stripes","White stock pants, single navy pipe","08-easton-softball-white-stars-stripes",127]
 ];
-var items=S.map(function(u){return {key:"sb"+u[0],n:u[0],name:"Uniform "+u[0],title:"Uniform "+u[0]+": "+u[1],detail:"Full-button jersey | "+u[2],img:"img/softball/"+u[3]+".jpg",w:2400,h:2580,alt:"Uniform "+u[0]+" "+u[1]+" Easton softball jersey and stock pants",add:"Add Uniform "+u[0],line:"Uniform "+u[0]+" - "+u[1]+" ("+u[2]+")"};});
+var items=S.map(function(u){return {key:"sb"+u[0],kind:"uniform",n:u[0],name:"Uniform "+u[0],title:"Uniform "+u[0]+": "+u[1],detail:"Full-button jersey | "+u[2],price:u[4],img:"img/softball/"+u[3]+".jpg"+V,w:2400,h:2580,alt:"Uniform "+u[0]+" "+u[1]+" Easton softball jersey and stock pants",add:"Add Uniform "+u[0],line:"Uniform "+u[0]+" - "+u[1]+" ("+u[2]+")"};});
+items.push({key:"batbag",kind:"gear",name:"Easton Bat Bag",title:"Easton Bat Bag",detail:"Red Easton team bat backpack with RedStitch logo",price:89.99,img:"img/softball/bat-bag.jpg"+V,w:864,h:1152,alt:"Red Easton team bat backpack with RedStitch logo on the center front panel",add:"Add Easton Bat Bag",line:"Easton Bat Bag - Red Easton team bat backpack with RedStitch logo"});
+items.push({key:"helmet",kind:"gear",name:"Easton Helmet",title:"Easton Helmet",detail:"Easton fastpitch batting helmet with facemask (Matte White)",price:69,img:"img/softball/helmet-easton.jpg"+V,w:1518,h:1122,alt:"Easton fastpitch batting helmet with white facemask, matte white",add:"Add Easton Helmet",line:"Easton Helmet - Easton fastpitch batting helmet with facemask (Matte White)"});
 var sel={};
 try{sel=JSON.parse(localStorage.getItem("rs27picks-softball")||"{}")||{};}catch(e){sel={};}
 function save(){try{localStorage.setItem("rs27picks-softball",JSON.stringify(sel));}catch(e){}}
+function money(n){return "$"+(Math.round(n*100)/100).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function build(){
-  var host=document.getElementById("g-uniform");
   items.forEach(function(c,i){
+    var host=document.getElementById(c.kind==="gear"?"g-gear":"g-uniform");
     var d=document.createElement("div");d.className="card";d.id="card-"+c.key;
     var h='<button type="button" class="imgbtn" data-zoom="'+c.key+'" aria-label="Zoom '+esc(c.title)+'"><img src="'+c.img+'" width="'+c.w+'" height="'+c.h+'" alt="'+esc(c.alt)+'"'+(i>1?' loading="lazy"':'')+' decoding="async"></button>';
-    h+='<div class="body"><div class="label">Easton Full-Button Uniform + Stock Pants</div>';
+    h+='<div class="body">';
+    if(c.kind==="uniform")h+='<div class="label">Easton Full-Button Uniform + Stock Pants</div>';
     h+='<div class="title">'+esc(c.title)+'</div><div class="detail">'+esc(c.detail)+'</div>';
+    h+='<div class="price">'+money(c.price)+' <small>per player'+(c.kind==="uniform"?" (set)":"")+'</small></div>';
     h+='<button type="button" class="zoombtn" data-zoom="'+c.key+'">Zoom (big view)</button>';
     h+='<div class="picks"><button type="button" class="toggle" data-key="'+c.key+'" aria-pressed="false"><span class="box"></span><span class="tl">'+esc(c.add)+'</span></button></div></div>';
     d.innerHTML=h;host.appendChild(d);
   });
 }
 function chosen(){return items.filter(function(it){return sel[it.key];});}
-function shorthand(ch){return ch.length?"Uniforms: "+ch.map(function(i){return i.n+" ("+i.title.split(": ")[1]+")";}).join(", "):"";}
+function shorthand(ch){
+  var u=ch.filter(function(i){return i.kind==="uniform";}).map(function(i){return i.n+" ("+i.title.split(": ")[1]+")";});
+  var g=ch.filter(function(i){return i.kind==="gear";}).map(function(i){return i.name;});
+  var p=[];
+  if(u.length)p.push("Uniforms: "+u.join(", "));
+  if(g.length)p.push("Gear: "+g.join(", "));
+  return p.join(" | ");
+}
+function total(ch){return ch.reduce(function(a,i){return a+Math.round(i.price*100);},0)/100;}
 function textSummary(){
   var ch=chosen(),f=function(id){return document.getElementById(id).value.trim();};
   var L=["2027 Redstitch National XIV Softball (Easton) Picks",""];
@@ -182,8 +201,9 @@ function textSummary(){
   L.push("Team / Age Group: "+(f("team")||"(not entered)"));
   L.push("Coach Email: "+(f("contact")||"(not entered)"));
   L.push("");
-  if(!ch.length){L.push("(No uniforms picked yet)");}
-  else{L.push(shorthand(ch));L.push("");ch.forEach(function(i){L.push("- "+i.line);});}
+  if(!ch.length){L.push("(No items picked yet)");}
+  else{L.push(shorthand(ch));L.push("");ch.forEach(function(i){L.push("- "+i.line+": "+money(i.price));});}
+  L.push("");L.push("Per-Player Total: "+money(total(ch)));
   if(f("notes")){L.push("");L.push("Notes: "+f("notes"));}
   return L.join("\n");
 }
@@ -191,7 +211,7 @@ function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);}
 function validate(){
   var missing=[],first=null;
   function bad(id,msg){var el=document.getElementById(id);el.classList.add("bad");el.setAttribute("aria-invalid","true");missing.push(msg);if(!first)first=el;}
-  if(!chosen().length)missing.push("Pick at least one uniform above");
+  if(!chosen().length)missing.push("Pick at least one item above");
   if(!document.getElementById("coach").value.trim())bad("coach","Coach Name");
   if(!document.getElementById("team").value.trim())bad("team","Team / Age Group");
   var em=document.getElementById("contact").value.trim();
@@ -221,14 +241,14 @@ function render(){
     b.querySelector(".tl").textContent=on?"Added \u2013 tap to remove":it.add;
   });
   items.forEach(function(c){document.getElementById("card-"+c.key).className="card"+(sel[c.key]?" on":"");});
-  document.getElementById("barcount").textContent=ch.length+(ch.length===1?" uniform picked":" uniforms picked");
-  document.getElementById("barsub").textContent=ch.length?"Picked: "+ch.map(function(i){return i.n;}).join(", "):"Tap Add on the uniforms you want";
+  document.getElementById("barcount").textContent=ch.length+(ch.length===1?" item picked":" items picked");
+  document.getElementById("bartotal").textContent=money(total(ch));
   var sb=document.getElementById("sumbody");
   if(!ch.length){sb.innerHTML='<div class="empty">Nothing picked yet. Tap the Add buttons above.</div>';}
   else{
-    var r='<div class="short">'+esc(shorthand(ch))+'</div><table><thead><tr><th>Uniform</th><th>Pants</th></tr></thead><tbody>';
-    ch.forEach(function(i){r+='<tr><td>'+esc(i.title)+'</td><td>'+esc(i.detail.replace("Full-button jersey | ",""))+'</td></tr>';});
-    r+='</tbody></table>';
+    var r='<div class="short">'+esc(shorthand(ch))+'</div><table><thead><tr><th>Item</th><th class="num">Price</th></tr></thead><tbody>';
+    ch.forEach(function(i){r+='<tr><td>'+esc(i.line)+'</td><td class="num">'+money(i.price)+'</td></tr>';});
+    r+='<tr class="total"><td>Per-Player Total</td><td class="num">'+money(total(ch))+'</td></tr></tbody></table>';
     sb.innerHTML=r;
   }
   (document.getElementById("backupmail")||{set href(v){}}).href="mailto:"+EMAIL+"?subject="+encodeURIComponent(subject())+"&body="+encodeURIComponent(textSummary().replace(/\n/g,"\r\n"));
@@ -247,7 +267,7 @@ document.getElementById("lb").addEventListener("click",function(){this.className
 document.addEventListener("keydown",function(e){if(e.key==="Escape")document.getElementById("lb").className="";});
 document.getElementById("jump").addEventListener("click",function(){document.getElementById("summary").scrollIntoView({behavior:"smooth"});});
 ["coach","team","contact","notes"].forEach(function(id){var el=document.getElementById(id);el.addEventListener("input",function(){clearBad(el);render();});});
-var PAGE_VERSION="202612162110";
+var PAGE_VERSION="202612171050";
 function checkVersion(){fetch("softball-version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){if(d&&d.v&&d.v!==PAGE_VERSION)location.reload();}).catch(function(){});}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)checkVersion();});
 window.addEventListener("pageshow",function(e){if(e.persisted)checkVersion();});
