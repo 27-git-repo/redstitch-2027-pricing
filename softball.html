@@ -103,7 +103,7 @@ footer{text-align:center;color:#3B4A63;font-size:17px;padding:26px 14px}
 <div class="howto"><b>How it works:</b> Tap <b>Add</b> on each uniform you want. Your picks stay at the bottom of the screen. When you are done, tap <b>Jump to Summary</b> and send your picks to Jeff. Tap any picture to see it full screen.</div>
 
 <h2 class="sec">Uniforms</h2>
-<p class="cap">Each uniform is an Easton full-button fastpitch jersey with stock pants that have matching side piping.</p>
+<p class="cap">Each uniform is an Easton full-button fastpitch jersey with stock pants. The Navy Pinstripe uniform comes with matching navy / white pinstripe pants; the others come with stock pants that have a single side pipe.</p>
 <div class="grid" id="g-uniform"></div>
 
 <section id="summary" aria-live="polite">
@@ -147,14 +147,14 @@ footer{text-align:center;color:#3B4A63;font-size:17px;padding:26px 14px}
 var EMAIL="jeff@27baseball.com";
 // Softball design selection. No prices are shown: 2027 Easton softball pricing has not been set yet.
 var S=[
-[1,"Navy","White stock pants, navy / red piping","01-easton-softball-navy"],
-[2,"Red","White stock pants, red / navy piping","02-easton-softball-red"],
-[3,"White","White stock pants, red / navy piping","03-easton-softball-white"],
-[4,"Grey","Grey stock pants, red / navy piping","04-easton-softball-grey"],
-[5,"Navy Pinstripe","Solid white stock pants, navy / red piping","05-easton-softball-navy-pinstripe"],
-[6,"Baby Blue","White stock pants, baby blue / red / navy piping","06-easton-softball-baby-blue"],
-[7,"Baby Blue Pinstripe","Solid white stock pants, baby blue / red piping","07-easton-softball-baby-blue-pinstripe"],
-[8,"White Stars & Stripes","White stock pants, red / navy piping","08-easton-softball-white-stars-stripes"]
+[1,"Navy","White stock pants, single navy pipe","01-easton-softball-navy"],
+[2,"Red","White stock pants, single red pipe","02-easton-softball-red"],
+[3,"White","White stock pants, single red pipe","03-easton-softball-white"],
+[4,"Grey","Grey stock pants, single red pipe","04-easton-softball-grey"],
+[5,"Navy Pinstripe","Matching navy / white pinstripe pants","05-easton-softball-navy-pinstripe"],
+[6,"Baby Blue","White stock pants, single baby blue pipe","06-easton-softball-baby-blue"],
+[7,"Baby Blue Pinstripe","White stock pants, single baby blue pipe","07-easton-softball-baby-blue-pinstripe"],
+[8,"White Stars & Stripes","White stock pants, single navy pipe","08-easton-softball-white-stars-stripes"]
 ];
 var items=S.map(function(u){return {key:"sb"+u[0],n:u[0],name:"Uniform "+u[0],title:"Uniform "+u[0]+": "+u[1],detail:"Full-button jersey | "+u[2],img:"img/softball/"+u[3]+".jpg",w:2400,h:2580,alt:"Uniform "+u[0]+" "+u[1]+" Easton softball jersey and stock pants",add:"Add Uniform "+u[0],line:"Uniform "+u[0]+" - "+u[1]+" ("+u[2]+")"};});
 var sel={};
@@ -247,7 +247,7 @@ document.getElementById("lb").addEventListener("click",function(){this.className
 document.addEventListener("keydown",function(e){if(e.key==="Escape")document.getElementById("lb").className="";});
 document.getElementById("jump").addEventListener("click",function(){document.getElementById("summary").scrollIntoView({behavior:"smooth"});});
 ["coach","team","contact","notes"].forEach(function(id){var el=document.getElementById(id);el.addEventListener("input",function(){clearBad(el);render();});});
-var PAGE_VERSION="202612162100";
+var PAGE_VERSION="202612162110";
 function checkVersion(){fetch("softball-version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){if(d&&d.v&&d.v!==PAGE_VERSION)location.reload();}).catch(function(){});}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)checkVersion();});
 window.addEventListener("pageshow",function(e){if(e.persisted)checkVersion();});
