@@ -107,7 +107,7 @@ footer{text-align:center;color:#3B4A63;font-size:17px;padding:26px 14px}
 <div class="grid" id="g-uniform"></div>
 
 <h2 class="sec">Optional Gear</h2>
-<p class="cap">Add the Easton helmet if you want it.</p>
+<p class="cap">Add the Easton helmet, Champro socks or Champro Brute belt if you want them.</p>
 <div class="grid" id="g-gear"></div>
 
 <section id="summary" aria-live="polite">
@@ -150,11 +150,15 @@ footer{text-align:center;color:#3B4A63;font-size:17px;padding:26px 14px}
 (function(){
 var EMAIL="jeff@27baseball.com";
 // Coach final picks: Navy / Navy set, Red top only, Easton helmet (per player).
-var V="?v=202612172245";
+var V="?v=202612181145";
 var items=[
 {key:"navynavy",kind:"uniform",n:1,name:"Navy / Navy Uniform Set",title:"Navy / Navy Uniform Set",detail:"Navy 2-button jersey + navy stock pants (single white pipe) \u00b7 Tail: NATIONAL \u00b7 Left sleeve: XIV \u00b7 Right sleeve: TN Tri-Star",price:127,img:"img/softball/coach-navy-navy-tristar.jpg"+V,w:2400,h:2580,alt:"Navy / Navy Easton softball uniform set with NATIONAL tail and sleeve art callout",add:"Add Navy / Navy Uniform Set",line:"Navy / Navy Uniform Set (Navy 2-button jersey + navy stock pants, single white pipe; tail NATIONAL; left sleeve XIV; right sleeve TN Tri-Star)",unit:" (set)"},
 {key:"redtop",kind:"uniform",n:2,name:"Red Top Only (No Pants)",title:"Red Top Only (No Pants)",detail:"Solid red 2-button jersey only (no pants) \u00b7 Tail: NATIONAL \u00b7 Left sleeve: XIV \u00b7 Right sleeve: TN Tri-Star",price:75,img:"img/softball/coach-red-top-only-tristar.jpg"+V,w:2400,h:2580,alt:"Solid red Easton softball jersey only, no pants, with NATIONAL tail and sleeve art callout",add:"Add Red Top Only",line:"Red Top Only (No Pants) (solid red 2-button jersey only; tail NATIONAL; left sleeve XIV; right sleeve TN Tri-Star)",unit:""},
-{key:"helmet",kind:"gear",name:"Easton Helmet",title:"Easton Helmet",detail:"Easton fastpitch batting helmet with facemask (Matte White)",price:69,img:"img/softball/helmet-easton.jpg"+V,w:1518,h:1122,alt:"Easton fastpitch batting helmet with white facemask, matte white",add:"Add Easton Helmet",line:"Easton Helmet - Easton fastpitch batting helmet with facemask (Matte White)",unit:""}
+{key:"helmet",kind:"gear",name:"Easton Helmet",title:"Easton Helmet",detail:"Easton fastpitch batting helmet with facemask (Matte White)",price:69,img:"img/softball/helmet-easton.jpg"+V,w:1518,h:1122,alt:"Easton fastpitch batting helmet with white facemask, matte white",add:"Add Easton Helmet",line:"Easton Helmet - Easton fastpitch batting helmet with facemask (Matte White)",unit:""},
+{key:"socksnavy",kind:"gear",name:"Navy Champro Socks",title:"Navy Champro Socks",detail:"Champro baseball/softball team socks, Navy",price:5,img:"img/socks-navy.jpg"+V,w:1000,h:1000,alt:"Navy Champro team socks",add:"Add Navy Champro Socks",line:"Navy Champro Socks - Champro baseball/softball team socks, Navy",unit:""},
+{key:"beltnavy",kind:"gear",name:"Navy Champro Brute Belt",title:"Navy Champro Brute Belt",detail:"Champro Brute elastic baseball/softball belt, Navy",price:5,img:"img/belt-navy.jpg"+V,w:1000,h:1000,alt:"Navy Champro Brute elastic belt with metal buckle",add:"Add Navy Champro Brute Belt",line:"Navy Champro Brute Belt - Champro Brute elastic baseball/softball belt, Navy",unit:""},
+{key:"socksred",kind:"gear",name:"Red Champro Socks",title:"Red Champro Socks",detail:"Champro baseball/softball team socks, Red",price:5,img:"img/socks-red.jpg"+V,w:1000,h:1000,alt:"Red Champro team socks",add:"Add Red Champro Socks",line:"Red Champro Socks - Champro baseball/softball team socks, Red",unit:""},
+{key:"beltred",kind:"gear",name:"Red Champro Brute Belt",title:"Red Champro Brute Belt",detail:"Champro Brute elastic baseball/softball belt, Red",price:5,img:"img/belt-red.jpg"+V,w:1000,h:1000,alt:"Red Champro Brute elastic belt with metal buckle",add:"Add Red Champro Brute Belt",line:"Red Champro Brute Belt - Champro Brute elastic baseball/softball belt, Red",unit:""},
 ];
 var sel={};
 try{sel=JSON.parse(localStorage.getItem("rs_softball_xiv_picks")||"{}")||{};}catch(e){sel={};}
@@ -259,7 +263,7 @@ document.getElementById("lb").addEventListener("click",function(){this.className
 document.addEventListener("keydown",function(e){if(e.key==="Escape")document.getElementById("lb").className="";});
 document.getElementById("jump").addEventListener("click",function(){document.getElementById("summary").scrollIntoView({behavior:"smooth"});});
 ["coach","team","contact","notes"].forEach(function(id){var el=document.getElementById(id);el.addEventListener("input",function(){clearBad(el);render();});});
-var PAGE_VERSION="202612172245";
+var PAGE_VERSION="202612181145";
 function checkVersion(){fetch("softball-xiv-version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){if(d&&d.v&&d.v!==PAGE_VERSION)location.reload();}).catch(function(){});}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)checkVersion();});
 window.addEventListener("pageshow",function(e){if(e.persisted)checkVersion();});

@@ -174,6 +174,10 @@ U.forEach(function(u){allItems.push({key:"u"+u[0],kind:"uniform",n:u[0],name:"Un
 allItems.push({key:"bag",kind:"gear",name:"Bat Bag",title:"Bat Bag",detail:"Redstitch team bat bag",price:70,img:"img/uniform-3-v2.jpg",w:920,h:1140,alt:"Redstitch team bat bag with navy RS logo",add:"Add Bat Bag",line:"Bat Bag - Redstitch team bat bag"});
 allItems.push({key:"helmet",kind:"gear",name:"RX2 Helmet",title:"RX2 Helmet",detail:"Rawlings RX2 batting helmet with jaw guard \u2014 Matte finish, NOCSAE certified",price:70,img:"img/helmet-rx2.jpg",w:1400,h:1113,alt:"Rawlings RX2 batting helmet with jaw guard",add:"Add RX2 Helmet",line:"RX2 Helmet - Rawlings RX2 batting helmet with jaw guard"});
 allItems.push({key:"catcher",kind:"gear",name:"Yadi Catcher's Bag",title:"Yadi Catcher's Bag",detail:"Rawlings Yadi 2 wheeled catcher's bag, Red \u2014 Fits a full catcher's set, two gloves, and up to six bats",price:230,img:"img/catchers-bag.jpg",w:800,h:390,alt:"Red Rawlings Yadi 2 wheeled catcher's bag",add:"Add Yadi Catcher's Bag",line:"Yadi Catcher's Bag - Rawlings Yadi 2 wheeled catcher's bag, Red"});
+allItems.push({key:"socksnavy",kind:"gear",name:"Navy Champro Socks",title:"Navy Champro Socks",detail:"Champro baseball/softball team socks, Navy",price:5,img:"img/socks-navy.jpg?v=202612181145",w:1000,h:1000,alt:"Navy Champro team socks",add:"Add Navy Champro Socks",line:"Navy Champro Socks - Champro baseball/softball team socks, Navy"});
+allItems.push({key:"beltnavy",kind:"gear",name:"Navy Champro Brute Belt",title:"Navy Champro Brute Belt",detail:"Champro Brute elastic baseball/softball belt, Navy",price:5,img:"img/belt-navy.jpg?v=202612181145",w:1000,h:1000,alt:"Navy Champro Brute elastic belt with metal buckle",add:"Add Navy Champro Brute Belt",line:"Navy Champro Brute Belt - Champro Brute elastic baseball/softball belt, Navy"});
+allItems.push({key:"socksred",kind:"gear",name:"Red Champro Socks",title:"Red Champro Socks",detail:"Champro baseball/softball team socks, Red",price:5,img:"img/socks-red.jpg?v=202612181145",w:1000,h:1000,alt:"Red Champro team socks",add:"Add Red Champro Socks",line:"Red Champro Socks - Champro baseball/softball team socks, Red"});
+allItems.push({key:"beltred",kind:"gear",name:"Red Champro Brute Belt",title:"Red Champro Brute Belt",detail:"Champro Brute elastic baseball/softball belt, Red",price:5,img:"img/belt-red.jpg?v=202612181145",w:1000,h:1000,alt:"Red Champro Brute elastic belt with metal buckle",add:"Add Red Champro Brute Belt",line:"Red Champro Brute Belt - Champro Brute elastic baseball/softball belt, Red"});
 
 var JP=72,PP=75;
 // National page: Uniforms 2, 1 and 4 are sold as separate jersey ($72) and pants ($75) picks. Uniform 9 stays one set.
@@ -195,7 +199,7 @@ var u9=allItems.filter(function(x){return x.key==="u9";})[0];
 items.push(u9);
 cards.push({key:"u9",split:false,n:9,title:u9.title,detail:u9.detail,img:u9.img,w:u9.w,h:u9.h,alt:u9.alt,banner:u9.banner,setlabel:u9.setlabel,price:u9.price,picks:[u9]});
 // Gear: the same Bat Bag, RX2 Helmet and Yadi Catcher's Bag as the main page (same pictures, prices, and one Add button each; none has size or color options).
-["bag","helmet","catcher"].forEach(function(k){var g=allItems.filter(function(x){return x.key===k;})[0];items.push(g);cards.push({key:g.key,split:false,gear:true,title:g.title,detail:g.detail,img:g.img,w:g.w,h:g.h,alt:g.alt,price:g.price,picks:[g]});});
+["bag","helmet","catcher","socksnavy","beltnavy","socksred","beltred"].forEach(function(k){var g=allItems.filter(function(x){return x.key===k;})[0];items.push(g);cards.push({key:g.key,split:false,gear:true,title:g.title,detail:g.detail,img:g.img,w:g.w,h:g.h,alt:g.alt,price:g.price,picks:[g]});});
 var sel={};
 try{sel=JSON.parse(localStorage.getItem("rs27picks-national")||"{}")||{};}catch(e){sel={};}
 if(sel.u1||sel.u2||sel.u4){["u1","u2","u4"].forEach(function(k){if(sel[k]){sel[k+"j"]=1;sel[k+"p"]=1;delete sel[k];}});}
@@ -315,7 +319,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")document.get
 document.getElementById("jump").addEventListener("click",function(){document.getElementById("summary").scrollIntoView({behavior:"smooth"});});
 ["coach","team","contact","notes"].forEach(function(id){var el=document.getElementById(id);el.addEventListener("input",function(){clearBad(el);render();});});
 var sending=false;
-var PAGE_VERSION="202612141500";
+var PAGE_VERSION="202612181145";
 function checkVersion(){fetch("national-version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){if(d&&d.v&&d.v!==PAGE_VERSION&&!sending)location.reload();}).catch(function(){});}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)checkVersion();});
 window.addEventListener("pageshow",function(e){if(e.persisted)checkVersion();});

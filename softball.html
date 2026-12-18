@@ -107,7 +107,7 @@ footer{text-align:center;color:#3B4A63;font-size:17px;padding:26px 14px}
 <div class="grid" id="g-uniform"></div>
 
 <h2 class="sec">Optional Gear</h2>
-<p class="cap">Add the Easton bat bag or Easton helmet if you want them.</p>
+<p class="cap">Add the Easton bat bag, Easton helmet, Champro socks or Champro Brute belt if you want them.</p>
 <div class="grid" id="g-gear"></div>
 
 <section id="summary" aria-live="polite">
@@ -150,7 +150,7 @@ footer{text-align:center;color:#3B4A63;font-size:17px;padding:26px 14px}
 (function(){
 var EMAIL="jeff@27baseball.com";
 // Softball design selection with 2027 Easton softball pricing (per player).
-var V="?v=202612171115";
+var V="?v=202612181145";
 var S=[
 [1,"Navy / White","White stock pants, single navy pipe","01-easton-softball-navy",127],
 [2,"Red / White","White stock pants, single red pipe","02-easton-softball-red",127],
@@ -165,6 +165,10 @@ var S=[
 var items=S.map(function(u){return {key:"sb"+u[0],kind:"uniform",n:u[0],name:"Uniform "+u[0],title:"Uniform "+u[0]+": "+u[1],detail:"2-button jersey | "+u[2],price:u[4],img:"img/softball/"+u[3]+".jpg"+V,w:2400,h:2580,alt:"Uniform "+u[0]+" "+u[1]+" Easton softball jersey and stock pants",add:"Add Uniform "+u[0],line:"Uniform "+u[0]+" - "+u[1]+" ("+u[2]+")"};});
 items.push({key:"batbag",kind:"gear",name:"Easton Bat Bag",title:"Easton Bat Bag",detail:"Red Easton team bat backpack with RedStitch logo",price:89.99,img:"img/softball/bat-bag.jpg"+V,w:864,h:1152,alt:"Red Easton team bat backpack with RedStitch logo on the center front panel",add:"Add Easton Bat Bag",line:"Easton Bat Bag - Red Easton team bat backpack with RedStitch logo"});
 items.push({key:"helmet",kind:"gear",name:"Easton Helmet",title:"Easton Helmet",detail:"Easton fastpitch batting helmet with facemask (Matte White)",price:69,img:"img/softball/helmet-easton.jpg"+V,w:1518,h:1122,alt:"Easton fastpitch batting helmet with white facemask, matte white",add:"Add Easton Helmet",line:"Easton Helmet - Easton fastpitch batting helmet with facemask (Matte White)"});
+items.push({key:"socksnavy",kind:"gear",name:"Navy Champro Socks",title:"Navy Champro Socks",detail:"Champro baseball/softball team socks, Navy",price:5,img:"img/socks-navy.jpg?v=202612181145",w:1000,h:1000,alt:"Navy Champro team socks",add:"Add Navy Champro Socks",line:"Navy Champro Socks - Champro baseball/softball team socks, Navy",unit:""});
+items.push({key:"beltnavy",kind:"gear",name:"Navy Champro Brute Belt",title:"Navy Champro Brute Belt",detail:"Champro Brute elastic baseball/softball belt, Navy",price:5,img:"img/belt-navy.jpg?v=202612181145",w:1000,h:1000,alt:"Navy Champro Brute elastic belt with metal buckle",add:"Add Navy Champro Brute Belt",line:"Navy Champro Brute Belt - Champro Brute elastic baseball/softball belt, Navy",unit:""});
+items.push({key:"socksred",kind:"gear",name:"Red Champro Socks",title:"Red Champro Socks",detail:"Champro baseball/softball team socks, Red",price:5,img:"img/socks-red.jpg?v=202612181145",w:1000,h:1000,alt:"Red Champro team socks",add:"Add Red Champro Socks",line:"Red Champro Socks - Champro baseball/softball team socks, Red",unit:""});
+items.push({key:"beltred",kind:"gear",name:"Red Champro Brute Belt",title:"Red Champro Brute Belt",detail:"Champro Brute elastic baseball/softball belt, Red",price:5,img:"img/belt-red.jpg?v=202612181145",w:1000,h:1000,alt:"Red Champro Brute elastic belt with metal buckle",add:"Add Red Champro Brute Belt",line:"Red Champro Brute Belt - Champro Brute elastic baseball/softball belt, Red",unit:""});
 var sel={};
 try{sel=JSON.parse(localStorage.getItem("rs27picks-softball")||"{}")||{};}catch(e){sel={};}
 function save(){try{localStorage.setItem("rs27picks-softball",JSON.stringify(sel));}catch(e){}}
@@ -267,7 +271,7 @@ document.getElementById("lb").addEventListener("click",function(){this.className
 document.addEventListener("keydown",function(e){if(e.key==="Escape")document.getElementById("lb").className="";});
 document.getElementById("jump").addEventListener("click",function(){document.getElementById("summary").scrollIntoView({behavior:"smooth"});});
 ["coach","team","contact","notes"].forEach(function(id){var el=document.getElementById(id);el.addEventListener("input",function(){clearBad(el);render();});});
-var PAGE_VERSION="202612171115";
+var PAGE_VERSION="202612181145";
 function checkVersion(){fetch("softball-version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){if(d&&d.v&&d.v!==PAGE_VERSION)location.reload();}).catch(function(){});}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)checkVersion();});
 window.addEventListener("pageshow",function(e){if(e.persisted)checkVersion();});
