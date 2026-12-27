@@ -122,11 +122,13 @@ footer{text-align:center;color:#3B4A63;font-size:17px;padding:26px 14px}
 <div id="sumbody"></div>
 <div id="formerr" role="alert"></div>
 <div class="btns">
-<a class="big red" id="emailbtn" role="button" href="mailto:jeff@27baseball.com">Submit Picks to Jeff</a>
+<button class="big red" id="emailbtn" type="button">Submit Picks to Jeff</button>
 <button class="big navy" id="copybtn" type="button">Copy Summary for Your Team</button>
 </div>
+<div id="sendok" role="status">Submitted! Your 2027 Redstitch picks were emailed to Jeff (jeff@27baseball.com).</div>
+<div id="sendfail" role="alert"><span id="sendfailmsg"></span><br><a id="backupmail" href="mailto:jeff@27baseball.com">Email Picks to Jeff from my email app</a></div>
 <div id="copied" role="status">Copied! Share with your coaches or team (please submit official picks to Jeff with the Submit button).</div>
-<p id="emailhelp">Tapping <b>Submit Picks to Jeff</b> opens your email app with your picks already filled in, addressed to Jeff (jeff@27baseball.com). Tap <b>Send</b> in your email app to send them.</p>
+<p id="emailhelp">Tapping <b>Submit Picks to Jeff</b> emails your picks straight to Jeff from this page. You do not need to open your email app.</p>
 <div class="offnote">Official uniform picks must be submitted above&mdash;please do not text orders to Jeff.</div>
 <button class="clear" id="clearbtn" type="button">Clear All Picks</button>
 <p class="note">Nothing is ordered from this page. Jeff will follow up with you after he gets your picks.</p>
@@ -149,6 +151,7 @@ footer{text-align:center;color:#3B4A63;font-size:17px;padding:26px 14px}
 <script>
 (function(){
 var EMAIL="jeff@27baseball.com";
+var MAIL_API="https://redstitch-2027-mail.fly.dev/submit";
 // Softball design selection with 2027 Easton softball pricing (per player).
 var V="?v=202612181145";
 var S=[
@@ -255,7 +258,7 @@ function render(){
     r+='<tr class="total"><td>Per-Player Total</td><td class="num">'+money(total(ch))+'</td></tr></tbody></table>';
     sb.innerHTML=r;
   }
-  (document.getElementById("backupmail")||{set href(v){}}).href="mailto:"+EMAIL+"?subject="+encodeURIComponent(subject())+"&body="+encodeURIComponent(textSummary().replace(/\n/g,"\r\n"));
+  document.getElementById("backupmail").href="mailto:"+EMAIL+"?subject="+encodeURIComponent(subject())+"&body="+encodeURIComponent(textSummary().replace(/\n/g,"\r\n"));
 }
 build();render();
 
@@ -271,18 +274,41 @@ document.getElementById("lb").addEventListener("click",function(){this.className
 document.addEventListener("keydown",function(e){if(e.key==="Escape")document.getElementById("lb").className="";});
 document.getElementById("jump").addEventListener("click",function(){document.getElementById("summary").scrollIntoView({behavior:"smooth"});});
 ["coach","team","contact","notes"].forEach(function(id){var el=document.getElementById(id);el.addEventListener("input",function(){clearBad(el);render();});});
-var PAGE_VERSION="202612181145";
-function checkVersion(){fetch("softball-version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){if(d&&d.v&&d.v!==PAGE_VERSION)location.reload();}).catch(function(){});}
+var sending=false;
+var PAGE_VERSION="202612271700";
+function checkVersion(){fetch("softball-version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){if(d&&d.v&&d.v!==PAGE_VERSION&&!sending)location.reload();}).catch(function(){});}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)checkVersion();});
 window.addEventListener("pageshow",function(e){if(e.persisted)checkVersion();});
 checkVersion();
 
-document.getElementById("emailbtn").addEventListener("click",function(e){
+document.getElementById("emailbtn").addEventListener("click",function(){
   render();
-  if(!validate()){e.preventDefault();return;}
-  this.href="mailto:"+EMAIL+"?subject="+encodeURIComponent(subject())+"&body="+encodeURIComponent(textSummary().replace(/\n/g,"\r\n"));
+  var ok=document.getElementById("sendok"),fail=document.getElementById("sendfail"),btn=this;
+  ok.style.display="none";fail.style.display="none";
+  if(!validate())return;
+  if(sending)return;
+  sending=true;btn.disabled=true;btn.textContent="Sending...";
+  var f=function(id){return document.getElementById(id).value.trim();};
+  var ch=chosen();
+  var payload={store:"softball",coachName:f("coach"),team:f("team"),coachEmail:f("contact"),notes:f("notes"),selectedIds:ch.map(function(i){return i.key;})};
+  function showFail(msg){document.getElementById("sendfailmsg").textContent=msg;fail.style.display="block";}
+  var ctl=("AbortController" in window)?new AbortController():null;
+  var timer=setTimeout(function(){if(ctl)ctl.abort();},20000);
+  fetch(MAIL_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:ctl?ctl.signal:undefined})
+    .then(function(r){return r.json().catch(function(){return {};}).then(function(d){return {status:r.status,d:d||{}};});})
+    .then(function(res){
+      if(res.status===200&&res.d.ok===true){
+        var ticketNo=res.d.ticket&&res.d.ticket.orderNumber;
+        ok.textContent=ticketNo?("Submitted! Your 2027 Redstitch picks were emailed to Jeff (jeff@27baseball.com). Approval Portal ticket "+ticketNo+"."):"Submitted! Your 2027 Redstitch picks were emailed to Jeff (jeff@27baseball.com).";
+        ok.style.display="block";ok.scrollIntoView({behavior:"smooth",block:"center"});
+      }
+      else if(res.status===400||res.status===429){var er=document.getElementById("formerr");er.textContent=(res.d.error||"Please check your info and try again.");er.style.display="block";}
+      else{showFail("Sorry, your picks could not be sent right now. Please try again, or use the button below to email them to Jeff.");}
+    })
+    .catch(function(){showFail("Sorry, your picks could not be sent (connection problem). Please try again, or use the button below to email them to Jeff.");})
+    .then(function(){clearTimeout(timer);sending=false;btn.disabled=false;btn.textContent="Submit Picks to Jeff";});
 });
-document.getElementById("clearbtn").addEventListener("click",function(){sel={};["coach","team","contact"].forEach(function(id){clearBad(document.getElementById(id));});document.getElementById("formerr").style.display="none";save();render();document.getElementById("copied").style.display="none";});
+document.getElementById("clearbtn").addEventListener("click",function(){sel={};["coach","team","contact"].forEach(function(id){clearBad(document.getElementById(id));});document.getElementById("formerr").style.display="none";document.getElementById("sendok").style.display="none";document.getElementById("sendfail").style.display="none";save();render();document.getElementById("copied").style.display="none";});
 document.getElementById("copybtn").addEventListener("click",function(){
   var txt=textSummary(),done=function(){var c=document.getElementById("copied");c.style.display="block";};
   function fb(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);done();}
